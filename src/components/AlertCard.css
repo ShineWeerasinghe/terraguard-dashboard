@@ -1,0 +1,105 @@
+﻿.tg-card {
+  padding: 22px;
+  color: #f8fafc;
+  background: #0f1e30;
+  border: 1px solid #263b52;
+  border-radius: 12px;
+  min-height: 300px;
+}
+
+.tg-prediction-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tg-prediction-header h2 {
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.tg-prediction-header p {
+  color: #94a3b8;
+  margin: 0;
+}
+
+.tg-test-label {
+  background: #713f12;
+  color: #fde68a;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.tg-result-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.tg-result-info div {
+  background: #172a40;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.tg-result-info span {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.tg-result-info strong {
+  font-size: 14px;
+}
+
+.tg-probability-title {
+  font-size: 15px;
+  margin: 20px 0 14px;
+}
+
+.tg-probability-item {
+  margin-bottom: 14px;
+}
+
+.tg-probability-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.tg-progress {
+  height: 9px;
+  background: #263b52;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tg-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.tg-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid #263b52;
+  padding-top: 14px;
+  margin-top: 20px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.tg-footer span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
