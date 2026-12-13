@@ -78,7 +78,7 @@ function AlertCard({ detection }) {
 
       <div className="risk-box">
 
-        {detection.risk.toUpperCase()} RISK ALERT
+        {(detection.risk ?? detection.prediction ?? "UNKNOWN").toString().toUpperCase()} RISK ALERT
 
       </div>
 
