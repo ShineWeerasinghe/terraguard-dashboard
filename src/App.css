@@ -3068,3 +3068,471 @@ font-weight:bold;
 .header-title p {
   margin: 3px 0 0;
 }
+
+
+
+/* =====================================================
+   TERRAGUARD - COMPLETE MOBILE RESPONSIVE FIX
+   Desktop design remains unchanged
+===================================================== */
+
+@media (max-width: 700px) {
+
+  /* GLOBAL LAYOUT */
+
+  html {
+    width: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .dashboard {
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* HEADER */
+
+  .header {
+    width: 100%;
+    height: auto;
+    min-height: 70px;
+    padding: 10px 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-left {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .railway-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-left h1 {
+    font-size: 17px;
+  }
+
+  .header-left p {
+    font-size: 11px;
+    margin: 2px 0;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .system-status {
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .system-status span {
+    font-size: 10px;
+  }
+
+  .time-box {
+    font-size: 10px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  /* MAIN LAYOUT */
+
+  .main-layout {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  /* MOBILE NAVIGATION */
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    border-right: none;
+    border-bottom: 1px solid #243447;
+    scrollbar-width: thin;
+  }
+
+  .sidebar .logo-area {
+    display: none;
+  }
+
+  .menu-item {
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    padding: 10px 12px;
+    font-size: 12px;
+    gap: 7px;
+    border-radius: 7px;
+  }
+
+  /* MAIN CONTENT */
+
+  .content {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    padding: 12px;
+    overflow: visible;
+  }
+
+  .dashboard-page,
+  .live-page,
+  .alerts-page,
+  .history-page,
+  .system-status-page,
+  .settings-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  /* DASHBOARD MAP */
+
+  .map-container {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .map-container h2 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .map-area {
+    width: 100%;
+    height: 320px;
+    min-width: 0;
+  }
+
+  .leaflet-container {
+    width: 100%;
+    height: 340px;
+    border-radius: 9px;
+  }
+
+  /* MAP MARKERS */
+
+  .railway-track {
+    left: 8%;
+    right: 8%;
+    bottom: 12%;
+    height: 30px;
+  }
+
+  .warning-zone {
+    left: 55%;
+    bottom: 30%;
+  }
+
+  .array-one {
+    left: 10%;
+    top: 18%;
+  }
+
+  .array-two {
+    left: 40%;
+    top: 35%;
+  }
+
+  .array-three {
+    left: 70%;
+    top: 18%;
+  }
+
+  .elephant-marker {
+    right: 8%;
+    top: 12%;
+  }
+
+  /* DASHBOARD BOTTOM CARDS */
+
+  .bottom-section {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .alert-card,
+  .status-panel,
+  .monitor-card {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+  }
+
+  /* LIVE MONITORING */
+
+  .monitor-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .live-page h1 {
+    font-size: 21px;
+  }
+
+  /* ALERT PAGE */
+
+  .alert-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .summary-card p {
+    font-size: 23px;
+  }
+
+  .active-alert-card {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .alert-history {
+    width: 100%;
+    padding: 12px;
+    overflow-x: auto;
+  }
+
+  .alert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .alert-details-panel {
+    width: 100%;
+    grid-template-columns: 1fr;
+    padding: 15px;
+  }
+
+  .alert-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .alert-filter {
+    flex-wrap: wrap;
+  }
+
+  /* HISTORY PAGE */
+
+  .history-page {
+    padding: 12px;
+  }
+
+  .history-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .history-stat-card {
+    padding: 12px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .history-stat-card h2 {
+    font-size: 20px;
+  }
+
+  .history-container-header {
+    padding: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .history-filters {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .history-search,
+  .history-filters select {
+    width: 100%;
+  }
+
+  .history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .history-table {
+    min-width: 650px;
+  }
+
+  /* SYSTEM STATUS */
+
+  .system-status-page {
+    padding: 12px;
+  }
+
+  .system-page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .system-page-header h1 {
+    font-size: 21px;
+  }
+
+  .system-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .system-summary-card {
+    padding: 12px;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .system-summary-card h2 {
+    font-size: 18px;
+  }
+
+  .system-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .device-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .device-table {
+    min-width: 600px;
+  }
+
+  /* SETTINGS PAGE */
+
+  .settings-page {
+    padding: 12px;
+  }
+
+  .settings-page-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .settings-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .setting-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 0;
+    gap: 12px;
+  }
+
+  .setting-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .setting-control input[type="range"] {
+    width: 100%;
+    flex: 1;
+  }
+
+  .settings-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .settings-action-buttons {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .settings-reset-btn,
+  .settings-save-btn {
+    flex: 1;
+  }
+
+  /* POPUP */
+
+  .event-modal-overlay {
+    padding: 10px;
+  }
+
+  .event-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 90dvh;
+  }
+
+  .event-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+
+  .header-left h1 {
+    font-size: 15px;
+  }
+
+  .menu-item {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .content {
+    padding: 9px;
+  }
+
+  .map-container {
+    padding: 8px;
+  }
+
+  .history-stats,
+  .system-summary {
+    grid-template-columns: 1fr;
+  }
+
+}
