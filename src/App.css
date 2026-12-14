@@ -3536,3 +3536,145 @@ font-weight:bold;
   }
 
 }
+
+
+
+/* ==========================================
+   TERRAGUARD MOBILE & TABLET LAYOUT FIX
+========================================== */
+
+@media screen and (max-width: 1024px) {
+
+  html, body, #root {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .dashboard {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* HEADER */
+  .header {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+  }
+
+  .header-left {
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .header-left h1 {
+    font-size: 17px;
+  }
+
+  .header-right {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* MAIN LAYOUT */
+  .main-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+  }
+
+  /* MOBILE NAVIGATION */
+  .sidebar {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 8px;
+    gap: 6px;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+
+  .sidebar > h2,
+  .sidebar > p {
+    display: none !important;
+  }
+
+  .menu-item {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* CONTENT */
+  .content {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 10px !important;
+    box-sizing: border-box;
+  }
+
+  .dashboard-page,
+  .live-page,
+  .alerts-page,
+  .history-page,
+  .system-status-page,
+  .settings-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px !important;
+    box-sizing: border-box;
+  }
+
+  /* LIVE MAP */
+  .map-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px !important;
+    box-sizing: border-box;
+  }
+
+  .leaflet-container {
+    width: 100% !important;
+    height: 360px !important;
+    min-height: 300px;
+  }
+
+  /* BOTTOM CARDS */
+  .bottom-section {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    gap: 12px;
+  }
+
+  .alert-card,
+  .status-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+}

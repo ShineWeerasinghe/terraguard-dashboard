@@ -170,10 +170,10 @@ function LiveMap() {
         zoom={14}
 
         style={{
-          height:"450px",
-          width:"100%",
-          borderRadius:"12px"
-        }}
+  height: "clamp(300px, 55vh, 450px)",
+  width: "100%",
+  borderRadius: "12px"
+}}
 
       >
 
