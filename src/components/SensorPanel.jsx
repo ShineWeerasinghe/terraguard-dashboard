@@ -1,96 +1,25 @@
-function SensorPanel(){
-
-const sensors=[
-
-{
-name:"Geophone Array 1",
-status:"Online",
-signal:"95%",
-battery:"87%"
-},
-
-{
-name:"Geophone Array 2",
-status:"Online",
-signal:"91%",
-battery:"82%"
-},
-
-{
-name:"Geophone Array 3",
-status:"Online",
-signal:"96%",
-battery:"90%"
-},
-
-{
-name:"Raspberry Pi Gateway",
-status:"Online",
-signal:"Connected",
-battery:"Power Supply"
+function SensorPanel() {
+  const arrays = [
+    { name: "Geophone Array 1", geophones: "Geophone 1 and Geophone 2" },
+    { name: "Geophone Array 2", geophones: "Geophone 3 and Geophone 4" },
+  ];
+  return (
+    <div className="sensor-panel">
+      <h2>Sensor Monitoring</h2>
+      {arrays.map((array) => (
+        <div className="sensor-card" key={array.name}>
+          <div>
+            <strong>{array.name}</strong>
+            <p>{array.geophones}</p>
+            <p>Status: <span>Awaiting physical connection / live samples</span></p>
+          </div>
+          <div><p>Signal: Not available</p><p>Battery: Not monitored</p></div>
+        </div>
+      ))}
+      <p style={{ fontSize: "12px", opacity: 0.75 }}>
+        Signal strength and battery readings are not currently supplied by the AWS prediction API.
+      </p>
+    </div>
+  );
 }
-
-];
-
-
-return(
-
-<div className="sensor-panel">
-
-
-<h2>
-Sensor Monitoring
-</h2>
-
-
-{
-sensors.map((sensor)=>(
-
-<div className="sensor-card">
-
-
-<div>
-
-<strong>
-{sensor.name}
-</strong>
-
-<p>
-Status:
-<span className="online">
-🟢 {sensor.status}
-</span>
-</p>
-
-</div>
-
-
-<div>
-
-<p>
-Signal: {sensor.signal}
-</p>
-
-<p>
-Battery: {sensor.battery}
-</p>
-
-</div>
-
-
-</div>
-
-))
-
-}
-
-
-</div>
-
-
-)
-
-}
-
-
 export default SensorPanel;

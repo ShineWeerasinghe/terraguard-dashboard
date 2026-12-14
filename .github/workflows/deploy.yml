@@ -33,6 +33,9 @@ jobs:
 
       - name: Build dashboard
         run: npm run build
+        env:
+          VITE_TERRAGUARD_API_BASE: https://reasonable-village-directions-pool.trycloudflare.com
+          VITE_TERRAGUARD_WS_URL: wss://reasonable-village-directions-pool.trycloudflare.com/ws/dashboard
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3

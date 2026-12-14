@@ -1,297 +1,210 @@
+
 import {
- MapContainer,
- TileLayer,
- Marker,
- Circle,
- Popup,
- Polyline
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup
 } from "react-leaflet";
 
 import "leaflet/dist/leaflet.css";
-
 import L from "leaflet";
 
+// Sensor marker
 const sensorIcon = L.divIcon({
-
-  className:"custom-icon",
-
-  html:`
+  className: "custom-icon",
+  html: `
     <div style="
       background:#0066ff;
       color:white;
       padding:8px;
       border-radius:10px;
-      font-size:12px;
+      font-size:18px;
       text-align:center;
-    ">
-    📡
-    </div>
+      border:2px solid white;
+    ">📡</div>
   `,
-
-  iconSize:[40,40]
-
+  iconSize: [40, 40],
+  iconAnchor: [20, 20]
 });
 
-
-
+// Elephant marker - shown only when GPS coordinates exist
 const elephantIcon = L.divIcon({
-
-  className:"custom-icon",
-
-  html:`
+  className: "custom-icon",
+  html: `
     <div style="
       background:#dc2626;
       color:white;
-      padding:10px;
+      padding:9px;
       border-radius:50%;
       font-size:22px;
       border:3px solid white;
-    ">
-    🐘
-    </div>
+    ">🐘</div>
   `,
-
-  iconSize:[50,50]
-
+  iconSize: [48, 48],
+  iconAnchor: [24, 24]
 });
 
-
-// Fix leaflet marker icons
-
-delete L.Icon.Default.prototype._getIconUrl;
-
-L.Icon.Default.mergeOptions({
-
-  iconRetinaUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png",
-
-  iconUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png",
-
-  shadowUrl:
-    "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png"
-
-});
-
-
-
-function LiveMap() {
-
-
-  // Example location
-  // Later this comes from Raspberry Pi GPS
-
-  const center = [
-    6.9271,
-    80.8612
-  ];
-
-
-
-
-
-  const arrayLocations = [
-
-    {
-      name:"Array 1",
-      position:[
-        6.9271,
-        80.8512
-      ]
-    },
-
-    {
-      name:"Array 2",
-      position:[
-        6.9271,
-        80.8612
-      ]
-    },
-
-
-    {
-      name:"Array 3",
-      position:[
-        6.9271,
-        80.8712
-      ]
-    }
-
-  ];
-
-
-
-  const elephantPosition=[
-
-    6.9340,
-    80.8850
-
-  ];
-  const movementPath = [
-
-  [
-    6.9340,
-    80.8850
-  ],
-
-  [
-    6.9300,
-    80.8750
-  ],
-
-  [
-    6.9250,
-    80.8650
-  ]
-
+// Illustrative positions only.
+// Replace with surveyed installation coordinates.
+const arrayLocations = [
+  {
+    name: "Geophone Array 1",
+    position: [6.9271, 80.8512]
+  },
+  {
+    name: "Geophone Array 2",
+    position: [6.9271, 80.8612]
+  }
 ];
 
+function LiveMap({ detection, connection }) {
 
+  // Read GPS only if supplied by the prediction payload.
+  const rawLat =
+    detection?.latitude ??
+    detection?.Latitude ??
+    detection?.gps_latitude ??
+    detection?.GPS_Latitude ??
+    detection?.gps?.latitude;
 
+  const rawLng =
+    detection?.longitude ??
+    detection?.Longitude ??
+    detection?.gps_longitude ??
+    detection?.GPS_Longitude ??
+    detection?.gps?.longitude;
 
+  const lat = Number(rawLat);
+  const lng = Number(rawLng);
 
+  const hasElephantGPS =
+    rawLat !== undefined &&
+    rawLat !== null &&
+    rawLng !== undefined &&
+    rawLng !== null &&
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= -90 && lat <= 90 &&
+    lng >= -180 && lng <= 180;
 
+  const elephantPosition = hasElephantGPS
+    ? [lat, lng]
+    : null;
+
+  const prediction =
+    detection?.prediction ||
+    detection?.Prediction ||
+    "Waiting for prediction";
+
+  const quality =
+    detection?.quality ||
+    detection?.Quality ||
+    "WAITING";
 
   return (
-
     <div className="map-container">
 
+      <h2>Live Monitoring Map</h2>
 
-      <h2>
-        Live Monitoring Map
-      </h2>
+      <div style={{
+        display: "flex",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "10px",
+        marginBottom: "12px"
+      }}>
 
+        <span>
+          AWS Connection:{" "}
+          <strong>
+            {connection === "connected"
+              ? "Connected"
+              : "Disconnected"}
+          </strong>
+        </span>
 
+        <span>
+          Latest Prediction: <strong>{prediction}</strong>
+        </span>
+
+      </div>
 
       <MapContainer
-
-        center={center}
-
+        center={[6.9271, 80.8612]}
         zoom={14}
-
         style={{
-  height: "clamp(300px, 55vh, 450px)",
-  width: "100%",
-  borderRadius: "12px"
-}}
-
+          height: "clamp(300px, 55vh, 450px)",
+          width: "100%",
+          borderRadius: "12px"
+        }}
       >
 
-
         <TileLayer
-        attribution='&copy; OpenStreetMap contributors'
-
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-
-
-
+          attribution="&copy; OpenStreetMap contributors"
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
+        {/* Two illustrative geophone array positions */}
 
+        {arrayLocations.map((array) => (
 
+          <Marker
+            key={array.name}
+            position={array.position}
+            icon={sensorIcon}
+          >
 
+            <Popup>
+              <strong>{array.name}</strong>
+              <br />
+              Illustrative demonstration position.
+              <br />
+              Actual installation GPS not configured.
+            </Popup>
 
+          </Marker>
 
+        ))}
 
-        {
-          arrayLocations.map((array)=>(
+        {/* Real elephant GPS marker only when coordinates exist */}
 
-            <Marker
+        {elephantPosition && (
 
-              key={array.name}
+          <Marker
+            position={elephantPosition}
+            icon={elephantIcon}
+          >
 
-              position={array.position}
-              icon={sensorIcon}
+            <Popup>
+              <strong>Elephant GPS Position</strong>
+              <br />
+              Prediction: {prediction}
+              <br />
+              Quality: {quality}
+              <br />
+              GPS coordinates received.
+            </Popup>
 
+          </Marker>
 
-            >
-
-              <Popup>
-
-                {array.name}
-                <br/>
-                Geophone Node Online
-
-              </Popup>
-
-
-            </Marker>
-
-          ))
-
-        }
-
-
-
-        {/* Elephant */}
-
-        <Marker
-
-          position={elephantPosition}
-
-          icon={elephantIcon}
-
-        >
-
-          <Popup>
-
-            🐘 Elephant Detected
-            <br/>
-            Direction: Approaching
-            <br/>
-            Speed: 3.2 m/s
-            <br/>
-            Distance: 1.3 km
-
-
-          </Popup>
-
-
-        </Marker>
-
-
-
-        {/* Warning radius */}
-
-
-        <Circle
-
-          center={elephantPosition}
-
-          radius={500}
-
-          color="red"
-
-          fillColor="red"
-
-          fillOpacity={0.25}
-
-        />
-
-        {/* Elephant Movement Direction */}
-
-<Polyline
-
-  positions={movementPath}
-
-  color="red"
-
-  weight={4}
-
-  dashArray="10,10"
-
-/>
-
+        )}
 
       </MapContainer>
 
+      <p style={{
+        marginTop: "12px",
+        fontSize: "13px",
+        color: "#999"
+      }}>
 
+        {elephantPosition
+          ? "GPS coordinates received from detection data."
+          : "Elephant GPS location is unavailable. V56 currently sends classification predictions, not verified GPS coordinates."}
+
+      </p>
 
     </div>
-
   );
-
 }
-
 
 export default LiveMap;
